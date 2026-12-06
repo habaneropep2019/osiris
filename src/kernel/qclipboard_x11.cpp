@@ -251,32 +251,28 @@ void QClipboard::clobber()
 }
 
 
-bool qt_xclb_wait_for_event(Display *dpy, Window win, int type, XEvent *event,
-			    int timeout)
+bool qt_xclb_wait_for_event( Display *dpy, Window win, int type, XEvent *event, int timeout )
 {
 	QTime started = QTime::currentTime();
 	QTime now = started;
-	bool flushed = FALSE;
-
 	do {
-		if (XCheckTypedWindowEvent(dpy, win, type, event))
+		if ( XCheckTypedWindowEvent( dpy, win, type, event ) )
 			return TRUE;
 
-		now = QTime::currentTime();
-		if (started > now) // crossed midnight
-			started = now;
-
-		if (!flushed) {
-			XFlush(dpy);
-			flushed = TRUE;
+		// Dispatch incoming SelectionRequest events so we don't deadlock with Xwayland / external apps
+		XEvent req_event;
+		if ( XCheckTypedEvent( dpy, SelectionRequest, &req_event ) ) {
+			qApp->x11ProcessEvent( &req_event );
 		}
 
-		// sleep 50ms, so we don't use up CPU cycles all the time.
-		struct timeval usleep_tv;
-		usleep_tv.tv_sec = 0;
-		usleep_tv.tv_usec = 50000;
-		select(0, 0, 0, 0, &usleep_tv);
-	} while (started.msecsTo(now) < timeout);
+		// Avoid pegging the CPU at 100% during the wait
+		struct timeval tv;
+		tv.tv_sec = 0;
+		tv.tv_usec = 1000; // Sleep 1ms
+		select( 0, NULL, NULL, NULL, &tv );
+
+		now = QTime::currentTime();
+	} while ( started.msecsTo(now) < timeout );
 
 	return FALSE;
 }
@@ -529,7 +525,9 @@ bool QClipboard::event(QEvent *e)
 						Selection :
 						Clipboard;
 		clipboardData()->clear(mode);
-		emit dataChanged();
+		if ( mode == Clipboard ) {
+			emit dataChanged();
+		}
 		break;
 	}
 	case SelectionNotify: {

@@ -2862,9 +2862,15 @@ void MainWindow::handleRMBSpecialCommands(int id, QMap<QString, int> &commands,
 
 void MainWindow::clipboardChanged()
 {
-	QString text(qApp->clipboard()->text());
-	QString start("<!DOCTYPE UI-SELECTION>");
-	actionEditPaste->setEnabled(text.left(start.length()) == start);
+	// If this Designer instance does not own the clipboard,
+	// disable paste without querying the X11 server synchronously.
+	if ( !QApplication::clipboard()->ownsSelection( QClipboard::Clipboard ) ) {
+		actionEditPaste->setEnabled( FALSE );
+		return;
+	}
+
+	// Designer owns the clipboard; enable paste
+	actionEditPaste->setEnabled( TRUE );
 }
 
 void MainWindow::selectionChanged()
