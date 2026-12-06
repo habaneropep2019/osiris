@@ -7,7 +7,11 @@ project('osiris', 'cpp',
 
 osiris_install_prefix = get_option('prefix')
 
-osiris_cpp_flags = [ '-Werror=format-security' ]
+osiris_cpp_flags = [
+    '-Werror=format-security',
+    '-Wformat',
+    '-Wno-write-strings',
+]
 
 project_defines = [
     '-DQT_NO_IMAGEIO_MNG',
