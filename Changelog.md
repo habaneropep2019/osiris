@@ -2,12 +2,14 @@
 
 # Osiris releases
 
-#### Osiris 2.5
+#### Osiris 2.4.5
 
-Osiris 2.5 is a relatively important release, mainly making changes to improve co-existence with modern Qt.
+Osiris 2.4.5 is a routine maintenance release bringing some QoL and bug fixes
 
-- Added Opal - the Osiris Platform Abstraction Layer, to make the transition to Wayland easier.
-- 
+- Fonts default to standard non-anti-aliased bitmap fonts. Enable Xft anti-aliased font rendering by default and leave bitmap as fallback.
+- Remove `QT_XFT` environment variable checking. XFT is enabled by default now. If you need to fallback to X core bitmap fonts, you can set the environment variable `OSIRIS_X_CORE_BITMAP_FONT_ENABLE` to true.
+- Fixed a potential string format security flaw in `examples/widgets`, although I seriously doubt this would ever get exploited.
+- Fix size mismatch causing segmentation fault in qfont_x11
 
 #### Osiris 2.4.4
 

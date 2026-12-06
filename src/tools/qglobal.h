@@ -39,8 +39,8 @@
 #define QGLOBAL_H
 
 
-#define OSIRIS_VERSION 250
-#define OSIRIS_VERSION_STR "2.5.0"
+#define OSIRIS_VERSION 245
+#define OSIRIS_VERSION_STR "2.4.5"
 
 
 //
