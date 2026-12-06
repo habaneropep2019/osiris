@@ -1208,7 +1208,7 @@ designer_defines = [
     '-DDESIGNER=1',
 ]
 
-executable('designer',
+executable('originator',
             designer_sources,
             dependencies : [z_dep],
             include_directories : designer_include_directories,
