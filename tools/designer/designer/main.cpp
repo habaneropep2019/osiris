@@ -314,7 +314,7 @@ int main(int argc, char *argv[])
 		splash->setFrameStyle(QFrame::WinPanel | QFrame::Raised);
 		splash->setPixmap(splashScreen());
 		splash->adjustSize();
-		splash->setCaption("Qt Designer by Trolltech");
+		splash->setCaption("Osiris Originator");
 		QRect r = QApplication::desktop()->geometry();
 		splash->move(r.center() - splash->rect().center());
 		splash->show();
@@ -325,9 +325,9 @@ int main(int argc, char *argv[])
 	MainWindow *mw = new MainWindow(creatPid);
 	a.setMainWidget(mw);
 #if defined(QT_NON_COMMERCIAL)
-	mw->setCaption("Qt Designer by Trolltech for non-commercial use");
+	mw->setCaption("Osiris Originator");
 #else
-	mw->setCaption("Qt Designer by Trolltech");
+	mw->setCaption("Osiris Originator");
 #endif
 	mw->show();
 #if defined(_WS_X11_)
