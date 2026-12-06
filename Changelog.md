@@ -2,6 +2,14 @@
 
 # Osiris releases
 
+#### Osiris 2.5
+
+Osiris 2.5 contains some bugfixes, as well as a namechange for Designer.
+
+- Qt Designer is now renamed as Osiris Originator. The binary is also now "originator", instead of the original "designer". This prevents conflicts with modern Qt.
+- Osiris Originator bumped to 1.2.
+- Fixed a bug in Designer causing a deadlock issue with the clipboard
+
 #### Osiris 2.4.5
 
 Osiris 2.4.5 is a routine maintenance release bringing some QoL and bug fixes
